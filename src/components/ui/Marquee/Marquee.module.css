@@ -1,0 +1,18 @@
+.track {
+  overflow: hidden;
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-inline: 1.5rem;
+  gap: 2.5rem;
+}

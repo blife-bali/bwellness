@@ -1,0 +1,33 @@
+.wrap {
+  max-width: 40rem;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.1rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.3rem, 5.2vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.description {
+  margin-top: 1.4rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.025rem;
+  max-width: 34ch;
+}

@@ -1,0 +1,17 @@
+.wrap {
+  display: inline-block;
+}
+
+.line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1;
+  padding-bottom: 0.08em;
+}
+
+.inner {
+  display: inline-block;
+  will-change: transform;
+  padding-bottom: 0.08em;
+}

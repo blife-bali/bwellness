@@ -1,0 +1,202 @@
+.section {
+  position: relative;
+  padding: 8rem 0 0;
+  background: linear-gradient(180deg, var(--base), var(--cta) 70%);
+  color: var(--cta-text);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.orb {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70vmax;
+  height: 70vmax;
+  max-width: 1100px;
+  max-height: 1100px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 35%,
+    color-mix(in srgb, var(--gold) 60%, transparent),
+    color-mix(in srgb, var(--accent) 20%, transparent) 45%,
+    transparent 68%
+  );
+  filter: blur(24px);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    transparent 30%,
+    color-mix(in srgb, var(--ink) 35%, transparent) 100%
+  );
+  z-index: -1;
+}
+
+.inner {
+  position: relative;
+  max-width: 54rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-bottom: 6rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: var(--cta-text);
+  text-align: left;
+}
+
+.titleLine {
+  display: inline-block;
+}
+
+.italic {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.lede {
+  color: color-mix(in srgb, var(--cta-text) 82%, transparent);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  max-width: 42ch;
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.chat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--cta-text) 85%, transparent);
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.5s var(--ease);
+}
+
+.chat:hover {
+  color: var(--cta-text);
+}
+
+.chat::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 2.2rem;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(1);
+  transition: transform 0.5s var(--ease);
+}
+
+.chat:hover::after {
+  transform: scaleX(0.6);
+  transform-origin: right;
+}
+
+.chatIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cta-text) 14%, transparent);
+  transition: background 0.5s var(--ease);
+}
+
+.chat:hover .chatIcon {
+  background: color-mix(in srgb, var(--cta-text) 22%, transparent);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--cta-text) 18%, transparent);
+}
+
+.meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.metaLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--cta-text) 60%, transparent);
+}
+
+.metaValue {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--cta-text);
+}
+
+.marquee {
+  position: relative;
+  padding: 1.5rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--cta-text) 18%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--cta-text) 18%, transparent);
+  background: var(--ink);
+}
+
+.marqueeItem {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  color: var(--cta-text);
+  white-space: nowrap;
+}
+
+.marqueeDot {
+  color: var(--gold);
+  font-size: 1.4rem;
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 5rem 0 0;
+  }
+  .inner {
+    padding-bottom: 3.5rem;
+  }
+  .meta {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+}

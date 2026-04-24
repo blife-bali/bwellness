@@ -1,0 +1,18 @@
+.container {
+  width: min(1280px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.container.wide {
+  width: min(1440px, 100% - 3rem);
+}
+
+.container.narrow {
+  width: min(960px, 100% - 3rem);
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(1280px, 100% - 1.75rem);
+  }
+}

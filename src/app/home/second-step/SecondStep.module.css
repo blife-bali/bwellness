@@ -1,0 +1,225 @@
+.section {
+  position: relative;
+  padding: 8rem 0 10rem;
+  background:
+    linear-gradient(180deg, var(--base) 0%, var(--alt) 80%);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* Text */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-top: 1rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: -0.018em;
+  color: var(--text);
+}
+
+.line {
+  display: inline-block;
+}
+
+.italic {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.lede {
+  font-size: 1.1rem;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 48ch;
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.4rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+
+.timeline li:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+
+.time {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.practiceBody h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+.practiceBody p {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.985rem;
+  max-width: 54ch;
+}
+
+.cta {
+  margin-top: 0.5rem;
+}
+
+/* Right pinned art */
+.rightCol {
+  position: relative;
+}
+
+.sticky {
+  position: sticky;
+  top: 7.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.numberWrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 1rem;
+  color: var(--text);
+}
+
+.numberLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(9rem, 18vw, 16rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  font-style: italic;
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--gold) 30%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--surface), var(--alt));
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  box-shadow: 0 40px 80px -30px rgba(14, 16, 10, 0.18);
+  display: grid;
+  place-items: center;
+}
+
+.artTag {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  z-index: 2;
+}
+
+.ringStack {
+  position: relative;
+  width: 75%;
+  height: 75%;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--cta) 45%, transparent);
+  border-radius: 50%;
+}
+
+.ring:nth-child(odd) {
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+}
+
+.center {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--cta);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--cta) 12%, transparent);
+  animation: breath 4s ease-in-out infinite;
+}
+
+@keyframes breath {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cta) 12%, transparent); }
+  50% { transform: scale(1.6); box-shadow: 0 0 0 14px color-mix(in srgb, var(--cta) 6%, transparent); }
+}
+
+.coord {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .rightCol {
+    order: -1;
+  }
+  .sticky {
+    position: static;
+  }
+  .art {
+    aspect-ratio: 16/10;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 4rem 0 6rem;
+  }
+  .timeline li {
+    grid-template-columns: 4rem 1fr;
+  }
+}

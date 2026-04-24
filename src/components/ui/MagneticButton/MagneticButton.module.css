@@ -1,0 +1,96 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  padding: 1rem 1.7rem 1rem 1.9rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  will-change: transform;
+  transition: color 0.5s var(--ease);
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.label {
+  display: inline-block;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  transition: transform 0.55s var(--ease);
+}
+
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+.shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 30% 30%,
+    color-mix(in srgb, var(--cta-text) 22%, transparent),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.btn:hover .shimmer {
+  opacity: 1;
+}
+
+/* Variants */
+.solid {
+  background: var(--cta);
+  color: var(--cta-text);
+  border: 1px solid var(--cta);
+}
+
+.solid:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.ghost {
+  background: transparent;
+  color: currentColor;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.ghost:hover {
+  border-color: currentColor;
+}
+
+.light {
+  background: var(--cta-text);
+  color: var(--cta);
+  border: 1px solid var(--cta-text);
+}
+
+.light:hover {
+  background: var(--base);
+  border-color: var(--base);
+}
